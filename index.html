@@ -1,29 +1,54 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Concepts - Cổng Học Tập & Luyện Tập Sinh Viên</title>
+    <title>JavaScript Core Concepts - Cổng Tài Liệu Sinh Viên</title>
     <style>
-        :root {
+        :root[data-theme="light"] {
             --bg-body: #f8fafc;
             --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
             --text-main: #334155;
             --text-dark: #0f172a;
-            --primary: #3b82f6; 
-            --primary-hover: #1d4ed8;
-            --js-yellow: #f59e0b;
+            --text-muted: #64748b;
+            --primary: #2563eb; 
+            --primary-light: #eff6ff;
             --border-color: #e2e8f0;
-            --code-bg: #1e293b;
+            --code-bg: #0f172a;
             --success: #10b981;
+            --success-light: #d1fae5;
             --error: #ef4444;
+            --error-light: #fee2e2;
+            --callout-bg: #f0fdf4;
+            --callout-border: #bbf7d0;
+        }
+
+        :root[data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-sidebar: #1e293b;
+            --bg-card: #1e293b;
+            --text-main: #94a3b8;
+            --text-dark: #f8fafc;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-light: #1e3a8a;
+            --border-color: #334155;
+            --code-bg: #030712;
+            --success: #34d399;
+            --success-light: #064e3b;
+            --error: #f87171;
+            --error-light: #7f1d1d;
+            --callout-bg: #14532d;
+            --callout-border: #166534;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
@@ -33,47 +58,49 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR BÊN TRÁI */
+        /* SIDEBAR TRÁI */
         .sidebar {
-            width: 280px;
+            width: 300px;
             background-color: var(--bg-sidebar);
             border-right: 1px solid var(--border-color);
-            padding: 30px 20px;
+            padding: 40px 24px;
             position: fixed;
             top: 0;
             bottom: 0;
             left: 0;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 18px;
+            gap: 12px;
+            font-size: 20px;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 30px;
-            padding-left: 10px;
+            margin-bottom: 40px;
         }
 
         .brand-icon {
-            background-color: var(--js-yellow);
-            color: #000;
-            padding: 2px 6px;
-            border-radius: 4px;
+            background-color: #f59e0b;
+            color: #000000;
+            padding: 4px 8px;
+            border-radius: 6px;
             font-weight: 800;
             font-size: 14px;
         }
 
         .menu-title {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            color: #94a3b8;
+            color: var(--text-muted);
             letter-spacing: 1px;
-            margin-bottom: 12px;
-            padding-left: 10px;
+            margin-bottom: 16px;
+            padding-left: 8px;
         }
 
         .nav-list {
@@ -85,135 +112,194 @@
             background: none;
             border: none;
             text-align: left;
-            padding: 10px 12px;
+            padding: 12px 14px;
             font-size: 14px;
             font-weight: 500;
-            color: #64748b;
+            color: var(--text-main);
             cursor: pointer;
-            border-radius: 6px;
-            margin-bottom: 4px;
-            transition: all 0.2s;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-item button:hover {
-            background-color: #f1f5f9;
-            color: var(--text-dark);
+            background-color: var(--primary-light);
+            color: var(--primary);
+            transform: translateX(4px);
         }
 
         .nav-item button.active {
-            background-color: #eff6ff;
-            color: var(--primary);
+            background-color: var(--primary);
+            color: #ffffff;
             font-weight: 600;
         }
 
-        /* KHU VỰC NỘI DUNG CHÍNH (Ở GIỮA) */
+        /* TOGGLE THEME */
+        .theme-toggle {
+            padding: 12px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* NỘI DUNG CHÍNH */
         .main-container {
-            margin-left: 280px;
-            margin-right: 240px; 
+            margin-left: 300px;
+            margin-right: 260px; 
             flex: 1;
-            padding: 60px 50px;
-            max-width: 850px;
+            padding: 60px 80px;
+            max-width: 900px;
         }
 
         .article-header .category {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
-            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
         }
 
         .article-header h1 {
-            font-size: 32px;
+            font-size: 38px;
             color: var(--text-dark);
-            margin-bottom: 20px;
-            line-height: 1.3;
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
 
         .article-body p {
             font-size: 16px;
             line-height: 1.8;
-            margin-bottom: 20px;
-            color: #475569;
+            margin-bottom: 24px;
+            color: var(--text-main);
         }
 
         .section-title {
-            font-size: 22px;
+            font-size: 24px;
             color: var(--text-dark);
-            margin: 35px 0 15px 0;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
+            margin: 45px 0 20px 0;
+            font-weight: 700;
+            letter-spacing: -0.3px;
         }
 
-        /* Khối hiển thị Code định dạng IDE */
-        .code-wrapper {
+        /* HỘP CHÚ Ý CALLOUT */
+        .callout {
+            background-color: var(--callout-bg);
+            border-left: 4px solid var(--success);
+            padding: 18px 24px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* KHỐI HIỂN THỊ CODE KIỂU IDE */
+        .code-window {
             background-color: var(--code-bg);
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
+            border-radius: 12px;
+            margin: 24px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-header {
+            background-color: rgba(0,0,0,0.15);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #4b5563;
+        }
+
+        .code-lang {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .code-wrapper {
+            padding: 24px;
             overflow-x: auto;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
         }
 
         .code-wrapper pre {
-            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-family: 'Fira Code', Consolas, Monaco, 'Courier New', Courier, monospace;
             font-size: 14px;
             color: #e2e8f0;
             line-height: 1.6;
         }
 
-        /* KHUNG BÀI TẬP TRẮC NGHIỆM (QUIZ) */
+        /* HỆ THỐNG QUIZ */
         .quiz-container {
-            background-color: #ffffff;
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 25px;
-            margin-top: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .quiz-question {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 600;
             color: var(--text-dark);
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             line-height: 1.5;
         }
 
         .quiz-options {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .quiz-option {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 15px;
+            gap: 12px;
+            padding: 14px 18px;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: all 0.2s;
+            font-size: 15px;
         }
 
         .quiz-option:hover {
-            background-color: #f8fafc;
-        }
-
-        .quiz-option input {
-            cursor: pointer;
+            background-color: var(--primary-light);
+            border-color: var(--primary);
         }
 
         .quiz-btn {
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 12px 24px;
             font-size: 14px;
             font-weight: 600;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             transition: background-color 0.2s;
         }
@@ -223,56 +309,59 @@
         }
 
         .quiz-result {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 6px;
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
             font-weight: 600;
             font-size: 14px;
             display: none;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .quiz-result.correct {
-            background-color: #d1fae5;
-            color: #065f46;
+            background-color: var(--success-light);
+            color: var(--success);
             border-left: 4px solid var(--success);
         }
 
         .quiz-result.wrong {
-            background-color: #fee2e2;
-            color: #991b1b;
+            background-color: var(--error-light);
+            color: var(--error);
             border-left: 4px solid var(--error);
         }
 
-        /* Giao diện mặc định lúc chưa chọn bài */
+        /* TRẠNG THÁI CHÀO MỪNG */
         .welcome-screen {
             text-align: center;
-            padding-top: 100px;
-        }
-        .welcome-screen h2 {
-            font-size: 28px;
-            color: var(--text-dark);
-            margin-bottom: 10px;
+            padding: 120px 20px;
         }
 
-        /* SIDEBAR PHẢI (MỤC LỤC NHANH) */
+        .welcome-screen h2 {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        /* SIDEBAR PHẢI (MỤC LỤC BÀI) */
         .right-sidebar {
-            width: 240px;
+            width: 260px;
             position: fixed;
             top: 0;
             bottom: 0;
             right: 0;
-            padding: 60px 20px;
+            padding: 60px 24px;
             border-left: 1px solid var(--border-color);
             background-color: var(--bg-body);
         }
 
         .toc-title {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            color: var(--text-dark);
-            margin-bottom: 15px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
         }
 
         .toc-links {
@@ -282,9 +371,9 @@
         .toc-links li a {
             display: block;
             font-size: 13px;
-            color: #64748b;
+            color: var(--text-main);
             text-decoration: none;
-            padding: 6px 0;
+            padding: 8px 0;
             transition: color 0.2s;
         }
 
@@ -296,18 +385,21 @@
 <body>
 
     <div class="sidebar">
-        <div class="brand">
-            <span class="brand-icon">JS</span>
-            <span>SV-LearningHub</span>
+        <div>
+            <div class="brand">
+                <span class="brand-icon">JS</span>
+                <span>SV-LearningHub</span>
+            </div>
+            <p class="menu-title">Tài liệu Core Concepts</p>
+            <ul class="nav-list" id="menuContainer"></ul>
         </div>
-        <p class="menu-title">Tài liệu Core Concepts</p>
-        <ul class="nav-list" id="menuContainer"></ul>
+        <button class="theme-toggle" id="themeToggleBtn">🌓 Chế độ tối</button>
     </div>
 
     <main class="main-container" id="mainContainer">
         <div class="welcome-screen">
             <h2>Cổng Tra Cứu & Luyện Tập JavaScript</h2>
-            <p>Chọn bài học ở danh mục bên trái để đọc lý thuyết chuyên sâu và làm bài tập thực hành củng cố.</p>
+            <p>Vui lòng chọn bài học ở danh mục bên trái để nghiên cứu tài liệu kỹ thuật chuyên sâu.</p>
         </div>
     </main>
 
@@ -321,17 +413,18 @@
     </aside>
 
     <script>
-        // KHO DỮ LIỆU ĐÀO SÂU THUẬT NGỮ CHUYÊN NGÀNH
+        // KHO DỮ LIỆU ĐÀO SÂU THUẬT NGỮ CHUYÊN NGÀNH CHUẨN GEEKFORGEEKS
         const conceptsData = [
             {
                 id: "intro",
                 title: "Introduction",
                 heading: "Tổng quan về Kiến trúc và Bản chất JavaScript",
-                desc: "JavaScript (JS) là một ngôn ngữ lập trình cấp cao (High-level), thông dịch (Interpreted) hoặc biên dịch động ngay lúc chạy (Just-In-Time compiled - JIT). Bản chất của JS là một ngôn ngữ đơn luồng (Single-threaded), hoạt động dựa trên cơ chế hướng đối tượng theo mô hình nguyên mẫu (Prototype-based) và hỗ trợ đa mô hình (Multi-paradigm).<br><br>Trong hệ sinh thái Web, JavaScript đóng vai trò xử lý logic phía Client (Trình duyệt). Khi trình duyệt tải một trang web, JS Engine (ví dụ: V8 trên Chrome/Edge, SpiderMonkey trên Firefox) sẽ phân tích cú pháp (Parsing), chuyển đổi mã nguồn thành bytecode và thực thi nó, cho phép giao diện tương tác thời gian thực với người dùng.",
-                code: "// 1. Khai báo biến với phạm vi khối (Block-scope)\nconst UNIVERSITY_NAME = \"Đại học CNTT\";\nlet activeStudents = 120;\n\n// 2. Xuất dữ liệu kiểm tra runtime môi trường\nconsole.log(`Chào mừng sinh viên đến với không gian học tập tại ${UNIVERSITY_NAME}!`);",
+                desc: "JavaScript (JS) là một ngôn ngữ lập trình cấp cao (High-level), thông dịch (Interpreted) hoặc biên dịch động ngay lúc chạy (Just-In-Time compiled - JIT). Bản chất của JS là một ngôn ngữ đơn luồng (Single-threaded), hoạt động dựa trên cơ chế hướng đối tượng theo mô hình nguyên mẫu (Prototype-based) và hỗ trợ đa mô hình (Multi-paradigm).",
+                callout: "💡 <strong>Bản chất hệ thống:</strong> JavaScript chạy trên các JS Engine chuyên dụng (như V8 của Google, SpiderMonkey của Firefox). Engine này bốc mã nguồn của bạn, phân tích cú pháp (Parsing) thành cây AST rồi dịch thẳng sang mã máy gốc để thực thi ở tốc độ tối đa.",
+                code: "// Khai báo biến khối với ES6+\nconst UNIVERSITY_NAME = \"Đại học CNTT\";\nlet activeStudents = 120;\n\nconsole.log(`[Hệ thống] Đang tải môi trường JS tại ${UNIVERSITY_NAME}...`);",
                 quiz: {
                     question: "Trong kiến trúc thực thi của JavaScript trên trình duyệt, thành phần nào chịu trách nhiệm dịch mã nguồn JS thành mã máy (Bytecode)?",
-                    options: ["Hệ điều hành", "Trình biên dịch CSS", "JavaScript Engine (như V8, SpiderMonkey)", "Bộ nhớ RAM"],
+                    options: ["Hệ điều hành máy tính", "Trình biên dịch Style CSS", "JavaScript Engine (như V8, SpiderMonkey)", "Bộ nhớ ảo của Card màn hình"],
                     answer: 2
                 }
             },
@@ -339,15 +432,16 @@
                 id: "func",
                 title: "Function",
                 heading: "Hàm (Functions) và Phạm vi hoạt động",
-                desc: "Trong JavaScript, Hàm được coi là 'Công dân hạng nhất' (First-class citizens). Điều này có nghĩa là hàm có thể được lưu trữ trong biến, truyền vào làm đối số cho một hàm khác, hoặc được trả về từ một hàm khác.<br><br>Cú pháp Arrow Function (Hàm mũi tên) giúp tinh gọn mã nguồn và không tự định nghĩa ngữ cảnh từ khóa <code>this</code> riêng, mà nó sẽ kế thừa từ phạm vi cha bao quanh nó. Ngoài ra, việc hiểu về Hàm gắn liền với khái niệm Scope (Phạm vi biến) và Closure (Khả năng một hàm ghi nhớ và truy cập vào phạm vi bên ngoài ngay cả khi hàm ngoài đã thực thi xong).",
-                code: "// Callback Function: Truyền hàm làm đối số\nconst processScore = (score1, score2, callback) => {\n    const avg = (score1 + score2) / 2;\n    return callback(avg);\n};\n\nconst checkGrade = (diemTB) => diemTB >= 4.0 ? \"Đạt môn\" : \"Học lại\";\nconsole.log(\"Trạng thái:\", processScore(6.5, 5.0, checkGrade));",
+                desc: "Trong JavaScript, Hàm được coi là 'Công dân hạng nhất' (First-class citizens). Điều này có nghĩa là hàm có thể được lưu trữ trong biến, truyền vào làm đối số cho một hàm khác, hoặc được trả về từ một hàm khác.<br><br>Cú pháp Arrow Function (Hàm mũi tên) giúp tinh gọn mã nguồn và không tự định nghĩa ngữ cảnh từ khóa <code>this</code> riêng, mà nó sẽ kế thừa trực tiếp từ phạm vi cha bao quanh nó.",
+                callout: "⚠️ <strong>Sinh viên lưu ý:</strong> Khái niệm Closure xuất hiện khi một hàm ghi nhớ phạm vi bao quanh nó (Scope) ngay cả khi hàm cha phía ngoài đã chạy và kết thúc hoàn toàn.",
+                code: "// Higher-Order Function nhận một hàm khác làm tham số\nconst processScore = (score1, score2, callback) => {\n    const avg = (score1 + score2) / 2;\n    return callback(avg);\n};\n\nconst checkGrade = (diemTB) => diemTB >= 4.0 ? \"Đạt môn\" : \"Học lại\";\nconsole.log(processScore(6.5, 5.0, checkGrade));",
                 quiz: {
                     question: "Đặc điểm 'First-class citizens' của Hàm trong JavaScript có ý nghĩa gì?",
                     options: [
                         "Hàm bắt buộc phải được khai báo đầu tiên trong file code", 
                         "Hàm có thể được đối xử như một biến (lưu vào biến, truyền làm tham số, trả về từ hàm khác)", 
-                        "Hàm chỉ chạy được trên các máy tính cấu hình mạnh", 
-                        "Hàm tự động thực thi mà không cần gọi"
+                        "Hàm chỉ chạy được trên các cấu hình máy chủ đặc biệt", 
+                        "Hàm tự động thực thi mà không cần lập trình viên kích hoạt"
                     ],
                     answer: 1
                 }
@@ -356,8 +450,9 @@
                 id: "array",
                 title: "Array Methods",
                 heading: "Cấu trúc dữ liệu Mảng và Các phương thức xử lý nâng cao",
-                desc: "Mảng (Array) trong JavaScript thực chất là một dạng đối tượng đặc biệt được tối ưu để lưu trữ danh sách dữ liệu có thứ tự thông qua chỉ số (Index) bắt đầu từ 0. Mảng trong JS có kích thước động và có thể chứa nhiều kiểu dữ liệu khác nhau.<br><br>Để thao tác chuyên nghiệp, sinh viên cần thành thạo các Hàm bậc cao (Higher-Order Functions) như <code>.map()</code> (tạo mảng mới biến đổi từ mảng cũ), <code>.filter()</code> (lọc phần tử theo điều kiện), và <code>.reduce()</code> (tích lũy mảng thành một giá trị duy nhất). Các phương thức này giúp code sạch và tránh lỗi sai lệch chỉ số khi viết vòng lặp thủ công.",
-                code: "const examScores = [3.8, 7.5, 4.2, 8.0];\n\n// Lọc sinh viên đủ điều kiện qua môn (>= 4.0)\nconst passedScores = examScores.filter(score => score >= 4.0);\nconsole.log(\"Số điểm đạt:\", passedScores); // [7.5, 4.2, 8.0]",
+                desc: "Mảng (Array) trong JavaScript thực chất là một dạng đối tượng đặc biệt được tối ưu để lưu trữ danh sách dữ liệu có thứ tự thông qua chỉ số (Index) bắt đầu từ 0. Mảng trong JS có kích thước động và có thể chứa nhiều kiểu dữ liệu khác nhau trong cùng một thời điểm.",
+                callout: "💡 <strong>Mẹo tối ưu:</strong> Hãy sử dụng các Hàm bậc cao (Higher-Order Functions) như <code>.map()</code>, <code>.filter()</code> để xử lý mảng. Nó giúp viết code theo phong cách Declarative sạch sẽ, an toàn, thay vì dùng vòng lặp for truyền thống dễ lỗi.",
+                code: "const examScores = [3.8, 7.5, 4.2, 8.0];\n\n// Lọc sinh viên đủ điều kiện qua môn (>= 4.0) bằng .filter()\nconst passedScores = examScores.filter(score => score >= 4.0);\nconsole.log(\"Các điểm số đạt chuẩn:\", passedScores); // [7.5, 4.2, 8.0]",
                 quiz: {
                     question: "Phương thức mảng nào sau đây trả về một MẢNG MỚI có số lượng phần tử bằng chính xác mảng ban đầu nhưng giá trị đã bị biến đổi?",
                     options: [".filter()", ".reduce()", ".map()", ".forEach()"],
@@ -368,11 +463,12 @@
                 id: "object",
                 title: "Object Syntax",
                 heading: "Mô hình Đối tượng (Objects) và Cấu trúc Key-Value",
-                desc: "Đối tượng (Object) là trung tâm của ngôn ngữ JavaScript. Ngoại trừ các kiểu dữ liệu nguyên thủy, hầu hết mọi thứ trong JS đều hoạt động như một đối tượng. Một Object là một tập hợp các thuộc tính không theo thứ tự dưới dạng cặp Khóa (Key) và Giá trị (Value).<br><br>Khi giá trị của thuộc tính là một hàm, nó được gọi là Phương thức (Method). Hiểu rõ Object là điều kiện tiên quyết để làm việc với dữ liệu định dạng JSON trong việc giao tiếp giữa Client và API Server.",
+                desc: "Đối tượng (Object) là trung tâm của ngôn ngữ JavaScript. Ngoại trừ các kiểu dữ liệu nguyên thủy, hầu hết mọi thứ trong JS đều hoạt động như một đối tượng. Một Object là một tập hợp các thuộc tính không theo thứ tự dưới dạng cặp Khóa (Key) và Giá trị (Value).",
+                callout: "💡 <strong>Ứng dụng thực tế:</strong> Cấu trúc Key-Value của Object chính là nền tảng của định dạng dữ liệu JSON. Đây là chuẩn định dạng trao đổi dữ liệu bắt buộc giữa Client-Side và Server-Side API hiện nay.",
                 code: "const studentProfile = {\n    fullName: \"Lê Hoàng Nam\",\n    faculty: \"Công nghệ Phần mềm\",\n    getSummary() {\n        return `${this.fullName} thuộc khoa ${this.faculty}`;\n    }\n};\nconsole.log(studentProfile.getSummary());",
                 quiz: {
                     question: "Khi một hàm được định nghĩa làm giá trị của một thuộc tính nằm bên trong một đối tượng, hàm đó được gọi là gì?",
-                    options: ["Biến cục bộ (Local variable)", "Phương thức (Method)", "Hàm mũi tên (Arrow function)", "Hằng số (Constant)"],
+                    options: ["Biến cục bộ (Local variable)", "Phương thức (Method)", "Hàm mũi tên (Arrow function)", "Hằng số hệ thống (Constant)"],
                     answer: 1
                 }
             },
@@ -380,15 +476,16 @@
                 id: "events",
                 title: "Event Handling",
                 heading: "Cơ chế Xử lý Sự kiện và Vòng lặp Sự kiện (Event Loop)",
-                desc: "Trình duyệt liên tục giám sát các hành động như click, gõ phím, cuộn trang và coi chúng là Sự kiện (Events). JavaScript tương tác với các sự kiện này thông qua cơ chế Bắt sự kiện (Event Listening).<br><br>Khi sự kiện xảy ra, trình duyệt đẩy hàm xử lý vào Callback Queue. **Event Loop** (Vòng lặp sự kiện) sẽ liên tục kiểm tra, nếu Call Stack (ngăn xếp thực thi) trống, nó sẽ bốc hàm từ hàng đợi ra xử lý. Cơ chế này giúp JS vừa xử lý được các tác vụ bất đồng bộ (Asynchronous) vừa giữ được bản chất đơn luồng mà không làm đơ giao diện.",
-                code: "const submitButton = document.querySelector('#btn-submit');\n\nsubmitButton.addEventListener('click', function(e) {\n    e.preventDefault(); // Ngăn hành vi tải lại trang mặc định của form\n    console.log(\"Xử lý sự kiện click thành công!\");\n});",
+                desc: "Trình duyệt liên tục giám sát các hành động như click, gõ phím, cuộn trang và coi chúng là Sự kiện (Events). JavaScript tương tác với các sự kiện này thông qua cơ chế Bắt sự kiện (Event Listening).",
+                callout: "⚠️ <strong>Cơ chế lõi:</strong> Khi sự kiện kích hoạt, hàm callback được đẩy vào Callback Queue. **Event Loop** sẽ đợi khi Call Stack trống để đẩy callback ra xử lý, giúp cấu trúc đơn luồng của JS không bị nghẽn.",
+                code: "const submitButton = document.querySelector('#btn-submit');\n\nsubmitButton.addEventListener('click', function(e) {\n    e.preventDefault(); // Chặn hành vi tải lại trang mặc định của thẻ Form\n    console.log(\"Bắt sự kiện bất đồng bộ thành công!\");\n});",
                 quiz: {
                     question: "Câu lệnh 'e.preventDefault()' gọi trong hàm xử lý sự kiện nhằm mục đích gì?",
                     options: [
-                        "Để xóa bỏ phần tử HTML ra khỏi trang web", 
-                        "Để ngăn chặn hành vi mặc định của trình duyệt đối với sự kiện đó (ví dụ: ngăn form reload trang)", 
-                        "Để tăng tốc độ xử lý của CPU", 
-                        "Để đổi màu giao diện"
+                        "Xóa bỏ hoàn toàn phần tử HTML ra khỏi giao diện trang web", 
+                        "Ngăn chặn hành vi mặc định của trình duyệt đối với sự kiện đó (ví dụ: ngăn form reload trang)", 
+                        "Tăng tốc độ tính toán phần cứng của CPU", 
+                        "Thay đổi màu sắc background hiển thị"
                     ],
                     answer: 1
                 }
@@ -397,11 +494,12 @@
                 id: "dom",
                 title: "DOM Manipulation",
                 heading: "Mô hình Cây Tài liệu DOM và Kỹ thuật Tương tác Giao diện",
-                desc: "DOM (Document Object Model) là giao diện lập trình cho các tài liệu HTML. Trình duyệt phân tích mã HTML nguồn và xây dựng nên một cấu trúc cây logic gọi là **Cây DOM (DOM Tree)**, nơi mỗi phần tử là một đối tượng (Node).<br><br>JavaScript sử dụng DOM API để truy xuất phần tử, chỉnh sửa văn bản (<code>.innerText</code>), cấu trúc cây (<code>.appendChild()</code>) hoặc cập nhật CSS (<code>.style</code>). Việc thay đổi DOM liên tục có thể gây tốn tài nguyên do trình duyệt phải tính toán lại bố cục (Reflow) và vẽ lại màn hình (Repaint).",
-                code: "// Thay đổi nội dung và màu chữ hiển thị trực tiếp bằng DOM\nconst alertBox = document.querySelector('.alert-box');\nif (alertBox) {\n    alertBox.textContent = \"Kết nối hệ thống thành công!\";\n    alertBox.style.color = \"#10b981\";\n}",
+                desc: "DOM (Document Object Model) là giao diện lập trình (API) cho các tài liệu HTML. Trình duyệt phân tích mã HTML nguồn và xây dựng nên một cấu trúc cây logic gọi là **Cây DOM (DOM Tree)**, nơi mỗi phần tử là một đối tượng (Node).",
+                callout: "⚠️ <strong>Cảnh báo hiệu năng:</strong> Thay đổi DOM liên tục buộc trình duyệt phải tính toán lại bố cục (Reflow) và vẽ lại màn hình (Repaint) gây tốn RAM. Do đó hãy tối ưu số lần cập nhật DOM.",
+                code: "const alertBox = document.querySelector('.alert-box');\nif (alertBox) {\n    alertBox.textContent = \"Đã cập nhật trạng thái hệ thống động!\";\n    alertBox.style.color = \"#2563eb\";\n}",
                 quiz: {
                     question: "Mô hình DOM (Document Object Model) biểu diễn cấu trúc của một tài liệu HTML dưới dạng mô hình cấu trúc nào?",
-                    options: ["Mô hình dạng bảng (Table)", "Mô hình dạng cây (Tree)", "Mô hình dạng phẳng tuyến tính (Linear)", "Mô hình mạng lưới (Network)"],
+                    options: ["Mô hình mạng lưới (Network)", "Mô hình dạng cây phân cấp (Tree)", "Mô hình dữ liệu phẳng (Linear)", "Mô hình quan hệ dạng bảng (Table)"],
                     answer: 1
                 }
             }
@@ -410,6 +508,7 @@
         const menuContainer = document.getElementById("menuContainer");
         const mainContainer = document.getElementById("mainContainer");
         const rightSidebar = document.getElementById("rightSidebar");
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
 
         // KHỞI TẠO MENU TRÁI
         function buildMenu() {
@@ -428,7 +527,7 @@
             });
         }
 
-        // TẢI NỘI DUNG VÀ THIẾT LẬP LOGIC ĐÁNH GIÁ QUIZ
+        // TẢI NỘI DUNG BÀI HỌC VÀ LOGIC QUIZ
         function renderLesson(lesson) {
             rightSidebar.style.display = "block";
 
@@ -442,9 +541,17 @@
                     <h2 class="section-title" id="ly-thuyet">Khái niệm & Định nghĩa</h2>
                     <p>${lesson.desc}</p>
                     
+                    <div class="callout">${lesson.callout}</div>
+                    
                     <h2 class="section-title" id="code-mau">Ví dụ minh họa</h2>
-                    <div class="code-wrapper">
-                        <pre><code>${escapeCode(lesson.code)}</code></pre>
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+                            <span class="code-lang">main.js</span>
+                        </div>
+                        <div class="code-wrapper">
+                            <pre><code>${escapeCode(lesson.code)}</code></pre>
+                        </div>
                     </div>
 
                     <h2 class="section-title" id="bai-tap">Bài tập trắc nghiệm</h2>
@@ -464,7 +571,7 @@
                 </div>
             `;
 
-            // Logic tính điểm xử lý sự kiện
+            // Xử lý nộp bài
             const submitBtn = document.getElementById("submitQuizBtn");
             const resultBox = document.getElementById("quizResultBox");
 
@@ -481,10 +588,10 @@
 
                 if (userAnswer === lesson.quiz.answer) {
                     resultBox.className = "quiz-result correct";
-                    resultBox.innerText = "Chính xác! Bạn đã nắm rất vững kiến thức cốt lõi của phần này.";
+                    resultBox.innerHTML = "🎉 <strong>Chính xác!</strong> Bạn đã hiểu rất sâu bản chất lý thuyết của phần này.";
                 } else {
                     resultBox.className = "quiz-result wrong";
-                    resultBox.innerText = `Chưa chính xác! Đáp án đúng phải là: "${lesson.quiz.options[lesson.quiz.answer]}". Bạn hãy đọc kỹ lại phần tài liệu bên trên nhé!`;
+                    resultBox.innerHTML = `❌ <strong>Chưa chính xác!</strong> Đáp án đúng là: "<em>${lesson.quiz.options[lesson.quiz.answer]}</em>". Hãy nghiên cứu kỹ lại hộp thông báo lưu ý phía trên.`;
                 }
             });
         }
@@ -493,7 +600,17 @@
             return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
+        // CHUYỂN ĐỔI GIAO DIỆN DARK/LIGHT MODE
+        themeToggleBtn.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", newTheme);
+            themeToggleBtn.innerText = newTheme === "dark" ? "☀️ Chế độ sáng" : "🌓 Chế độ tối";
+        });
+
         buildMenu();
     </script>
 </body>
 </html>
+
+```
